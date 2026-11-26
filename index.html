@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NETRA | Robot Mission Control</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial;background:#080e1c;color:white}
+header{background:#111c30;padding:20px;display:flex;justify-content:space-between}
+.logo{font-size:25px;color:#36c8ff;font-weight:bold}
+.status{color:#38e69a}
+.container{display:flex;min-height:90vh}
+nav{width:210px;background:#101a2c;padding:25px 15px}
+nav h3{color:#7186a5;margin-bottom:20px}
+nav a{display:block;padding:14px;color:#bdcbe0;text-decoration:none;cursor:pointer;border-radius:8px}
+nav a:hover,nav a.active{background:#183653;color:#36c8ff}
+main{flex:1;padding:30px}
+h1{margin-bottom:10px}
+.subtitle{color:#8294ae;margin-bottom:25px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:18px}
+.card,.panel{background:#142239;padding:23px;border-radius:12px;border:1px solid #263b59}
+.card h3{color:#91a5c2;font-size:14px}
+.card p{font-size:28px;color:#36c8ff;margin-top:15px;font-weight:bold}
+.panel{margin-top:25px;overflow-x:auto}
+.panel h2{margin-bottom:20px}
+table{width:100%;border-collapse:collapse}
+td,th{padding:14px;text-align:left;border-bottom:1px solid #2a3b55}
+th{color:#36c8ff}
+button{background:#168bd2;color:white;padding:13px 22px;border:0;border-radius:8px;cursor:pointer;margin-top:20px}
+button:hover{background:#0872b5}
+.section{display:none}
+.section.active{display:block}
+.green{color:#38e69a}
+footer{text-align:center;padding:20px;color:#70829d}
+@media(max-width:650px){.container{flex-direction:column}nav{width:100%}main{padding:18px}}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">◈ NETRA | ROBOTICS</div>
+<div class="status">● SYSTEM ONLINE</div>
+</header>
+
+<div class="container">
+<nav>
+<h3>MISSION CONTROL</h3>
+<a class="active" onclick="showPage('dashboard',this)">▦ Dashboard</a>
+<a onclick="showPage('fleet',this)">◈ Fleet</a>
+<a onclick="showPage('telemetry',this)">⌁ Telemetry</a>
+<a onclick="showPage('alerts',this)">⚠ Alerts</a>
+</nav>
+
+<main>
+<section id="dashboard" class="section active">
+<h1>NETRA Dashboard</h1>
+<p class="subtitle">Robot Mission Control Center</p>
+<div class="cards">
+<div class="card"><h3>Total Robots</h3><p>12</p></div>
+<div class="card"><h3>Active Robots</h3><p>08</p></div>
+<div class="card"><h3>Completed Missions</h3><p id="missions">24</p></div>
+<div class="card"><h3>System Status</h3><p class="green">ONLINE</p></div>
+</div>
+<div class="panel">
+<h2>Mission Overview</h2>
+<p>Welcome to NETRA Robot Mission Control.</p>
+<p style="color:#91a5c2;margin-top:12px">Monitor robot activities, track telemetry and manage missions.</p>
+<button onclick="dispatch()">Dispatch Mission</button>
+</div>
+</section>
+
+<section id="fleet" class="section">
+<h1>Robot Fleet</h1>
+<p class="subtitle">Monitor connected robots</p>
+<div class="panel">
+<table>
+<tr><th>Robot ID</th><th>Status</th><th>Battery</th></tr>
+<tr><td>NETRA-01</td><td class="green">Active</td><td>95%</td></tr>
+<tr><td>NETRA-02</td><td class="green">Active</td><td>87%</td></tr>
+<tr><td>NETRA-03</td><td class="green">Active</td><td>76%</td></tr>
+<tr><td>NETRA-04</td><td>Standby</td><td>100%</td></tr>
+</table>
+</div>
+</section>
+
+<section id="telemetry" class="section">
+<h1>Telemetry</h1>
+<p class="subtitle">Robot performance monitoring</p>
+<div class="cards">
+<div class="card"><h3>Temperature</h3><p>32°C</p></div>
+<div class="card"><h3>Speed</h3><p>2.5 m/s</p></div>
+<div class="card"><h3>Battery</h3><p>87%</p></div>
+<div class="card"><h3>Signal</h3><p>Strong</p></div>
+</div>
+</section>
+
+<section id="alerts" class="section">
+<h1>System Alerts</h1>
+<p class="subtitle">Latest system notifications</p>
+<div class="panel">
+<p class="green">● All systems operational</p>
+<p style="margin-top:18px">● Robot NETRA-01 connected</p>
+<p style="margin-top:18px">● Mission control ready</p>
+</div>
+</section>
+
+</main>
+</div>
+
+<footer>NETRA Robotics © 2026 | Mission Control System</footer>
+
+<script>
+function showPage(id,element){
+document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+document.querySelectorAll('nav a').forEach(a=>a.classList.remove('active'));
+element.classList.add('active');
+}
+function dispatch(){
+let m=document.getElementById('missions');
+m.innerText=Number(m.innerText)+1;
+alert('Mission dispatched successfully!');
+}
+</script>
+
+</body>
+</html>
