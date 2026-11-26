@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NETRA — Robot Mission Control</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    }
+    body {
+      background: #070d17;
+      color: #e6edf7;
+      min-height: 100vh;
+    }
+    header {
+      background: #0c1626;
+      border-bottom: 1px solid #1b2c47;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .logo-box {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: #1d6feb;
+      color: #fff;
+      font-weight: 800;
+      font-size: 18px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .brand-title {
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: 0.5px;
+      line-height: 1.1;
+    }
+    .brand-sub {
+      font-size: 9px;
+      color: #7d93b3;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      max-width: 100%;
+      padding-bottom: 2px;
+    }
+    nav button {
+      background: transparent;
+      border: 1px solid transparent;
+      color: #9bb0cf;
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-size: 13px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    nav button:hover,
+    nav button.active {
+      color: #fff;
+      background: #132238;
+      border-color: #243b5e;
+    }
+    .right-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .status {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #2ecc71;
+      background: rgba(46, 204, 113, 0.1);
+      border: 1px solid rgba(46, 204, 113, 0.3);
+      padding: 4px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #2ecc71;
+    }
+    .clock {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13px;
+      color: #cbd8eb;
+      white-space: nowrap;
+    }
+    .btn-dispatch {
+      background: #1d6feb;
+      color: #fff;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 7px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn-dispatch:hover {
+      background: #155bc4;
+    }
+    main {
+      max-width: 1200px;
+      margin: 20px auto;
+      padding: 0 16px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .card {
+      background: #0c1626;
+      border: 1px solid #1b2c47;
+      border-radius: 10px;
+      padding: 16px;
+    }
+    .card-label {
+      font-size: 12px;
+      color: #889ebc;
+      margin-bottom: 6px;
+    }
+    .card-val {
+      font-size: 24px;
+      font-weight: 700;
+    }
+    .log-box {
+      background: #0c1626;
+      border: 1px solid #1b2c47;
+      border-radius: 10px;
+      padding: 16px;
+    }
+    .log-box h3 {
+      font-size: 15px;
+      margin-bottom: 10px;
+    }
+    .log-item {
+      font-size: 13px;
+      color: #b7c8e0;
+      padding: 8px 0;
+      border-bottom: 1px solid #152338;
+    }
+    .log-item:last-child {
+      border-bottom: none;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo-box">N</div>
+      <div>
+        <div class="brand-title">NETRA</div>
+        <div class="brand-sub">Robot Mission Control</div>
+      </div>
+    </div>
+
+    <nav id="navTabs">
+      <button class="active" data-tab="Dashboard">Dashboard</button>
+      <button data-tab="Fleet">Fleet</button>
+      <button data-tab="Telemetry">Telemetry</button>
+      <button data-tab="Alerts">Alerts</button>
+    </nav>
+
+    <div class="right-controls">
+      <div class="status">
+        <span class="dot"></span>
+        SYSTEM ONLINE
+      </div>
+      <div class="clock" id="clock">00:00:00</div>
+      <button class="btn-dispatch" id="dispatchBtn">+ Dispatch Mission</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="grid">
+      <div class="card">
+        <div class="card-label">Active Robots</div>
+        <div class="card-val" id="activeRobots">6 / 8</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Avg Battery</div>
+        <div class="card-val" id="avgBattery">84%</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Missions Completed</div>
+        <div class="card-val" id="missionsCount">19</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Active View</div>
+        <div class="card-val" id="activeView">Dashboard</div>
+      </div>
+    </div>
+
+    <div class="log-box">
+      <h3>Mission & Telemetry Log</h3>
+      <div id="logs">
+        <div class="log-item">[SYSTEM] NETRA mission control initialized.</div>
+        <div class="log-item">[ROVER-01] Patrol route Alpha nominal. Battery 91%.</div>
+        <div class="log-item">[ROVER-04] Charging dock connected.</div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    function updateClock() {
+      const now = new Date();
+      document.getElementById("clock").textContent = now.toTimeString().slice(0, 8);
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
+
+    const tabs = document.querySelectorAll("#navTabs button");
+    tabs.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        tabs.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("activeView").textContent = btn.dataset.tab;
+      });
+    });
+
+    document.getElementById("dispatchBtn").addEventListener("click", () => {
+      const countEl = document.getElementById("missionsCount");
+      countEl.textContent = Number(countEl.textContent) + 1;
+
+      const logs = document.getElementById("logs");
+      const timeStr = new Date().toTimeString().slice(0, 8);
+      const item = document.createElement("div");
+      item.className = "log-item";
+      item.textContent = `[${timeStr}] New autonomous mission dispatched.`;
+      logs.prepend(item);
+    });
+  </script>
+</body>
+</html>
